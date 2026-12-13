@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Inbox — WebMail</title>
+<style>
+:root{color-scheme:light;--bg:#f6f8fc;--surface:#fff;--ink:#202124;--muted:#667085;--line:#e7eaf0;--blue:#0b57d0;--bluebg:#e8f0fe;--shadow:0 1px 3px #20212412}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}.top{height:68px;display:flex;align-items:center;gap:22px;padding:0 26px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:650;white-space:nowrap}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#4285f4,#1a73e8);display:grid;place-items:center;color:white;font-size:19px}
+.search{max-width:680px;flex:1;position:relative}.search input{width:100%;height:44px;border:0;outline:0;border-radius:24px;background:#f1f3f4;padding:0 18px 0 44px}.search span{position:absolute;left:16px;top:11px;color:#68717e;font-size:18px}
+.topright{margin-left:auto;color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1600px;margin:auto;min-height:calc(100vh - 68px)}
+.side{padding:25px 14px}.compose{background:#c2e7ff;color:#001d35;border-radius:16px;padding:13px 20px;font-weight:650;box-shadow:var(--shadow);margin:0 0 25px 8px}
+.nav{padding:11px 14px;border-radius:0 22px 22px 0;color:#475467;display:flex;gap:13px;align-items:center}.nav.active{background:#d3e3fd;color:#174ea6;font-weight:650}.hint{font-size:12px;color:#87909d;padding:25px 14px}
+.main{padding:24px 24px 40px;min-width:0}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.toolbar{height:60px;padding:0 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.toolbar h1{font-size:17px;margin:0;font-weight:650}.toolbar .spacer{flex:1}.subtle{color:var(--muted);font-size:12px}.iconbtn{background:transparent;color:#596273;border-radius:9px;padding:9px}.iconbtn:hover{background:#f1f3f4}
+.rowmail{display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr) 92px;gap:14px;align-items:center;padding:13px 20px;border-bottom:1px solid #f0f1f4;cursor:pointer;min-height:66px}.rowmail:hover{background:#f7f9fc}.rowmail.unread{background:#fbfcff;font-weight:650}.sender{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.preview{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#667085;font-weight:400}.subject{color:#344054}.date{text-align:right;color:#667085;font-size:12px;white-space:nowrap;font-weight:400}
+.empty{padding:70px 20px;text-align:center;color:#667085}.empty .big{font-size:38px;margin-bottom:12px}
+.loginwrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#e8f0fe,transparent 35%),var(--bg)}
+.login{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:0 15px 50px #19345a12}.login h1{margin:20px 0 5px;font-size:25px}.login p{color:var(--muted);margin:0 0 24px}.field{display:block;margin:15px 0 6px;font-weight:600}.login input{width:100%;height:46px;border:1px solid #d0d5dd;border-radius:10px;padding:0 13px;outline:none}.login input:focus{border-color:#4285f4;box-shadow:0 0 0 3px #4285f422}
+.primary{width:100%;height:46px;background:#1a73e8;color:white;border-radius:10px;font-weight:650;margin-top:22px}.primary:disabled{opacity:.6;cursor:wait}.notice{font-size:12px!important;line-height:1.55;margin-top:18px!important}
+.reader{padding:28px 34px}.reader h2{font-size:23px;font-weight:500;margin:0 0 20px;overflow-wrap:anywhere}.meta{color:#667085;font-size:13px;line-height:1.8;margin-bottom:26px}.bodytext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.bodyhtml{border:0;width:100%;min-height:350px;background:white}
+.back{background:#f1f3f4;border-radius:9px;padding:9px 13px;color:#344054}.danger{color:#b42318}.status{font-size:12px;color:#667085}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252a32;color:#fff;padding:11px 17px;border-radius:10px;z-index:8;box-shadow:var(--shadow);max-width:90vw}
+@media(max-width:720px){.top{padding:0 14px;gap:12px}.brand{font-size:16px}.topright{display:none}.layout{grid-template-columns:1fr}.side{display:flex;padding:10px 12px 0;gap:5px}.compose{margin:0;padding:10px 13px}.nav{padding:10px 13px}.hint{display:none}.main{padding:13px}.rowmail{grid-template-columns:minmax(95px,115px) minmax(0,1fr) 48px;gap:8px;padding:12px}.date{font-size:10px}.toolbar{padding:0 13px}.reader{padding:22px 17px}.login{padding:26px}}
+</style></head>
+<body>
+<div id="app"></div>
+<script>
+(()=> {
+"use strict";
+const app=document.getElementById("app");
+const state={credentials:null,messages:[],provider:"",email:"",total:0,selected:null,loading:false,query:"",view:"inbox"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateFmt=d=>{if(!d)return"";const x=new Date(d);return isNaN(x)? "":x.toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})};
+function toast(s){const el=document.createElement("div");el.className="toast";el.textContent=s;document.body.append(el);setTimeout(()=>el.remove(),3500)}
+async function api(action,extra={}){const r=await fetch("/api/mail",{method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",credentials:"same-origin",body:JSON.stringify({action,credentials:state.credentials,...extra})});let data={};try{data=await r.json()}catch{}if(!r.ok)throw new Error(data.error||"Erro ao comunicar com o servidor.");return data}
+function login(){app.innerHTML=`<div class="loginwrap"><form class="login" id="login"><div class="brand"><div class="logo">✉</div> WebMail</div><h1>Acesse sua caixa de entrada</h1><p>Entre com sua conta Gmail ou Outlook.</p><label class="field" for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="voce@gmail.com" required><label class="field" for="password">Senha de aplicativo</label><input id="password" type="password" autocomplete="current-password" placeholder="Senha de aplicativo" required><button class="primary" id="connect">Conectar à caixa de entrada</button><p class="notice">Suporta Gmail e Outlook/Hotmail com IMAP habilitado. As credenciais ficam somente na memória desta página e são enviadas por HTTPS à função da sua própria Vercel. Nenhum banco de dados ou armazenamento é utilizado.</p></form></div>`;
+document.getElementById("login").onsubmit=async e=>{e.preventDefault();const btn=document.getElementById("connect");btn.disabled=true;btn.textContent="Conectando...";state.credentials={email:document.getElementById("email").value.trim(),password:document.getElementById("password").value};try{await refresh();render()}catch(err){state.credentials=null;toast(err.message);btn.disabled=false;btn.textContent="Conectar à caixa de entrada"}};
+}
+async function refresh(){state.loading=true;try{const d=await api("list");state.messages=d.messages||[];state.provider=d.provider;state.email=d.email;state.total=d.total||0;}finally{state.loading=false}}
+function shell(){app.innerHTML=`<header class="top"><div class="brand"><div class="logo">✉</div>WebMail</div><div class="search"><span>⌕</span><input id="search" placeholder="Pesquisar mensagens..." value="${esc(state.query)}"></div><div class="topright">${esc(state.email)} · ${esc(state.provider)}</div><button class="iconbtn" id="logout" title="Desconectar">Sair</button></header><div class="layout"><aside class="side"><button class="compose" id="refresh">↻ Atualizar</button><div class="nav active">▣ Caixa de entrada</div><div class="hint">Conexão temporária<br>Sem banco de dados</div></aside><main class="main"><section class="panel"><div class="toolbar"><h1>Caixa de entrada</h1><span class="subtle">${state.total} mensagens</span><span class="spacer"></span><span class="status">${state.loading?"Atualizando...":"Últimas mensagens"}</span><button class="iconbtn" id="refresh2" title="Atualizar">↻</button></div><div id="list"></div></section></main></div>`;
+document.getElementById("logout").onclick=()=>{state.credentials=null;state.messages=[];state.selected=null;login()};
+document.getElementById("refresh").onclick=document.getElementById("refresh2").onclick=async()=>{try{await refresh();render()}catch(e){toast(e.message)}};
+document.getElementById("search").oninput=e=>{state.query=e.target.value;renderList()};
+renderList()}
+function renderList(){const el=document.getElementById("list");if(!el)return;const q=state.query.toLowerCase();const rows=state.messages.filter(m=>(m.from+" "+m.subject).toLowerCase().includes(q));if(!rows.length){el.innerHTML=`<div class="empty"><div class="big">✉</div>${q?"Nenhuma mensagem encontrada.":"Sua caixa de entrada está vazia."}</div>`;return}
+el.innerHTML=rows.map(m=>`<div class="rowmail ${m.seen?"":"unread"}" data-uid="${m.uid}"><div class="sender">${esc(m.from||"(remetente desconhecido)")}</div><div class="preview"><span class="subject">${esc(m.subject)}</span> <span>— ${esc(m.to||"")}</span></div><div class="date">${esc(dateFmt(m.date))}</div></div>`).join("");
+el.querySelectorAll(".rowmail").forEach(row=>row.onclick=()=>openMessage(Number(row.dataset.uid)))}
+async function openMessage(uid){try{const m=await api("read",{uid});state.selected=m;renderReader(m)}catch(e){toast(e.message)}}
+function renderReader(m){const list=document.getElementById("list");list.innerHTML=`<div class="reader"><div style="display:flex;gap:10px;align-items:center;margin-bottom:25px"><button class="back" id="back">← Voltar</button><span style="flex:1"></span><button class="iconbtn danger" id="delete">Excluir mensagem　⌫</button></div><h2>${esc(m.subject)}</h2><div class="meta"><b>${esc(m.from)}</b><br>Para: ${esc(m.to)}${m.cc?"<br>Cc: "+esc(m.cc):""}<br>${esc(dateFmt(m.date))}</div><div id="messagebody"></div>${m.attachments?.length?`<p class="subtle">Anexos: ${m.attachments.map(a=>esc(a.filename)).join(", ")} (download não incluído nesta versão)</p>`:""}</div>`;
+document.getElementById("back").onclick=renderList;
+document.getElementById("delete").onclick=async()=>{if(!confirm("Excluir permanentemente esta mensagem?"))return;try{await api("delete",{uid:m.uid});toast("Mensagem excluída.");await refresh();renderList()}catch(e){toast(e.message)}};
+const body=document.getElementById("messagebody");
+if(m.html){const frame=document.createElement("iframe");frame.className="bodyhtml";frame.setAttribute("sandbox","");frame.srcdoc=m.html;body.append(frame)}else{const div=document.createElement("div");div.className="bodytext";div.textContent=m.text||"(Esta mensagem não possui conteúdo de texto.)";body.append(div)}}
+function render(){shell()}
+login();
+})();
+</script></body></html>
