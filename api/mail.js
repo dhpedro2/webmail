@@ -16,13 +16,20 @@ function providerFor(email) {
   return null;
 }
 
+function addressName(item) {
+  if (item?.name) return String(item.name).replace(/\s*<[^>]*>/g, "").trim();
+  const address = typeof item === "string" ? item : item?.address;
+  if (address && String(address).includes("@")) {
+    return String(address).split("@")[0].replace(/[._+-]+/g, " ").trim().replace(/\b\p{L}/gu, char => char.toLocaleUpperCase("pt-BR"));
+  }
+  return "";
+}
 function formatAddress(item) {
   if (!item) return "";
-  if (typeof item === "string") return item;
-  if (item.address) return item.name ? `${item.name} <${item.address}>` : item.address;
-  if (item.name) return item.name;
-  if (item.text) return item.text;
-  if (Array.isArray(item.value)) return item.value.map(formatAddress).filter(Boolean).join(", ");
+  if (typeof item === "string") return addressName(item);
+  if (item.address || item.name) return addressName(item);
+  if (Array.isArray(item.value)) return item.value.map(addressName).filter(Boolean).join(", ");
+  if (item.text) return item.text.replace(/\s*<[^>]*>/g, "").trim();
   return "";
 }
 function safeAddress(value) {
