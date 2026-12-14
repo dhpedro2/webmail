@@ -3,12 +3,7 @@ import { serverEnv } from '@/lib/server/env'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET(request: Request) {
-  const hostname = new URL(request.url).hostname
-  if (hostname !== 'localhost' && hostname !== '127.0.0.1' && hostname !== '[::1]' && hostname !== '::1') {
-    return NextResponse.json({ error: 'A lista está disponível somente no acesso local.' }, { status: 403 })
-  }
-
+export async function GET() {
   const supabaseUrl = serverEnv('SUPABASE_URL')
   const serviceKey = serverEnv('SUPABASE_SERVICE_ROLE_KEY')
 

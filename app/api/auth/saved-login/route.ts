@@ -9,17 +9,9 @@ import { testSmtpLogin } from '@/lib/server/smtp'
 export const runtime = 'nodejs'
 export const maxDuration = 60
 
-function requireLocalRequest(request: Request) {
-  const hostname = new URL(request.url).hostname
-  if (hostname !== 'localhost' && hostname !== '127.0.0.1' && hostname !== '[::1]' && hostname !== '::1') {
-    throw new MailError('auth', 'O login salvo está disponível somente no acesso local.')
-  }
-}
-
 export async function POST(request: Request) {
   try {
     assertJson(request)
-    requireLocalRequest(request)
     if (!isSessionConfigured()) throw new MailError('config', 'Defina SESSION_SECRET no servidor.')
 
     const { email: rawEmail } = (await request.json()) as { email?: unknown }
